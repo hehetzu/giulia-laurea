@@ -1,0 +1,117 @@
+body {
+    background-color: #fff0f5; /* Sfondo rosato festoso */
+    background-image: radial-gradient(#ffc107 1px, transparent 1px), radial-gradient(#ff5722 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    font-family: 'Fredoka', sans-serif; /* Font giocoso */
+    color: #333;
+}
+
+/* Navbar */
+.navbar {
+    border-bottom: none;
+}
+
+h1, h2, h3, h4, h5 {
+    color: #e91e63; /* Rosa acceso */
+    font-weight: 600;
+}
+
+/* Layout */
+.layout-container {
+    max-width: 1140px;
+    margin-top: 20px;
+}
+
+/* Foto Principale */
+.bike-photo {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background-image: url(foto/giula\ corona\ .jpeg); 
+    background-position: center;
+    background-size: contain; /* Mostra tutta la foto senza tagliarla */
+    background-repeat: no-repeat;
+    border: 4px solid #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+    border-radius: 15px;
+}
+
+/* Sidebar Sticky (la card a destra) */
+.sticky-sidebar {
+    position: sticky;
+    top: 20px;
+    z-index: 100;
+}
+
+/* Pulsanti stile GoFundMe */
+.btn-gfm-donate {
+    background-color: #ff4081; /* Rosa/Rosso festoso */
+    border-color: #ff4081;
+    color: white;
+    border-radius: 50px;
+    box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
+    transition: all 0.2s;
+}
+.btn-gfm-donate:hover {
+    background-color: #f50057;
+    transform: translateY(-1px);
+}
+
+.btn-gfm-share {
+    border: 2px solid #ccc;
+    color: #333;
+}
+.btn-gfm-share:hover {
+    background-color: #f8f9fa;
+    border-color: #bbb;
+}
+
+/* Lista Donatori */
+#donation-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+/* NUOVO: Stili Galleria Foto */
+.gallery-card {
+    border: 1px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.gallery-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+.gallery-card img {
+    height: 200px;
+    object-fit: contain;
+    width: 100%;
+}
+
+.lightbox-trigger {
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+/* Icona moto sulla barra di progresso */
+#progress-icon {
+    position: absolute;
+    top: 50%; /* Allinea verticalmente al centro della barra */
+    left: 0; /* Posizione iniziale, verrà aggiornata da JS */
+    transform: translate(-50%, -50%); /* Centra l'icona sul suo punto di ancoraggio */
+    font-size: 1.4rem;
+    color: #212529;
+    transition: left 0.5s ease-in-out, transform 0.4s ease-out;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    z-index: 5; /* Assicura che sia sopra la barra di progresso */
+}
+
+#progress-icon.wheelie {
+    /* Applica una rotazione e una leggera traslazione per simulare l'impennata */
+    transform: translate(-50%, -65%) rotate(-30deg);
+}

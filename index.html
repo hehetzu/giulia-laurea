@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regalo Laurea Giulia</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar Semplice -->
+    <nav class="navbar navbar-light mb-4 shadow-sm" style="background: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 99%, #FECFEF 100%);">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-white" href="#">
+                <i class="fas fa-gift me-2"></i>Regalo Laurea Giulia
+            </a>
+       
+        </div>
+    </nav>
+
+    <div class="container layout-container">
+        <!-- Titolo Mobile (visibile solo su schermi piccoli) -->
+        <div class="d-block d-md-none mb-3">
+            <h1 class="fw-bold mb-3">Regalo di Laurea per Giulia</h1>
+        </div>
+
+        <div class="row">
+            <!-- Colonna Principale (Sinistra) -->
+            <div class="col-md-8">
+                
+                <!-- Titolo Desktop -->
+                <h1 class="fw-bold mb-3 d-none d-md-block">Regalo di Laurea per Giulia</h1>
+
+                <!-- Organizzatore -->
+                <div class="d-flex align-items-center mb-4 border-bottom pb-4">
+                    <div class="bg-light rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                        <i class="fas fa-users text-secondary fs-4"></i>
+                    </div>
+                    <div>
+                         organizzare il regalo senza impazzire nelle chat di gruppo.
+                    </div>
+                </div>
+
+                <!-- Storia -->
+                <div class="story-content mb-5">
+                    <h5 class="fw-bold">Missione BN 125 🏍️</h5>
+                    <p>Giulia si laurea e vorrebbe la moto/scooter, la <strong>Benelli BN 125/scooter</strong>.</p>
+                    <p>Sto raccogliendo le adesioni per capire il budget totale.</p>
+                    <p><strong>Come funziona:</strong> Inserite nome e quota (indicativa). Non si paga nulla qui, serve solo per fare i conti. <strong>La differenza per arrivare all'obiettivo la copriamo io e i suoi genitori.</strong></p>
+                    
+                </div>
+
+                <!-- NUOVA SEZIONE: Galleria Foto (Spostata in alto) -->
+                <div class="photo-gallery mb-4">
+                    <h5 class="fw-bold">Spoiler Alert (Photoshop skills: 10/10)</h5>
+                    <div class="row g-3 mt-2">
+                        <div class="col-md-6">
+                            <div class="card gallery-card">
+                                <img src="foto/giulia-casco.jpeg" class="img-fluid lightbox-trigger" alt="Fotomontaggio Giulia con casco" data-bs-toggle="modal" data-bs-target="#lightboxModal">
+                                <div class="card-body text-center py-2">
+                                    <p class="card-text mb-0">Già pilotessa</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card gallery-card">
+                                <img src="foto/giulia-senza-casco.jpeg" class="img-fluid lightbox-trigger" alt="Fotomontaggio Giulia senza casco" data-bs-toggle="modal" data-bs-target="#lightboxModal">
+                                <div class="card-body text-center py-2">
+                                    <p class="card-text mb-0">Stile ne abbiamo?</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Colonna Laterale (Destra - Sticky) -->
+            <div class="col-md-4">
+                <div class="sticky-sidebar">
+                    <div class="card shadow-sm border-0 mb-3">
+                    <div class="card-body p-4">
+                        <!-- Contatore Soldi -->
+                        <div class="mb-2">
+                            <span class="fs-4 fw-bold">€ <span id="current-amount">0,00</span></span>
+                            <span class="text-muted" id="goal-text"> su € 2.000</span>
+                        </div>
+                        <div class="mb-3">
+                            <small class="text-danger fw-bold">Mancano € <span id="missing-amount">0,00</span> all'obiettivo!</small>
+                        </div>
+
+                        <!-- Barra Progresso -->
+                        <div class="progress-container position-relative mb-4">
+                            <div class="progress" style="height: 6px;">
+                                <div class="progress-bar bg-success" role="progressbar" style="width: 0%" id="progress-bar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            <i class="fas fa-motorcycle" id="progress-icon"></i>
+                        </div>
+
+                        <div class="mb-3">
+                            <small class="text-muted"><span id="donor-count">0</span> partecipazioni</small>
+                        </div>
+
+                        <!-- Pulsanti Azione -->
+                        <div class="d-grid gap-2 mb-3">
+                            <button class="btn btn-warning btn-lg fw-bold text-dark btn-gfm-donate" data-bs-toggle="modal" data-bs-target="#censusModal">
+                                Partecipo!
+                            </button>
+                        </div>
+                    </div>
+                    </div>
+
+                    <!-- Foto Principale (Spostata qui sotto al box) -->
+                    <div class="bike-photo rounded-3 shadow-sm border bg-white"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-4 text-muted">
+        <p>&copy; <span id="copyright-year"></span> Regalo Laurea Giulia — Organizzazione Io</p>
+    </footer>
+
+    <!-- Modale per il Censimento (registrazione) -->
+    <div class="modal fade" id="censusModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Partecipa al regalo per Giulia</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="censusForm">
+                        <div class="mb-3">
+                            <label for="participantName" class="form-label">Nome</label>
+                            <input type="text" class="form-control" id="participantName" placeholder="Mario Rossi" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="pledgeAmount" class="form-label fw-bold">Quota regalo (€)</label>
+                            <input type="number" class="form-control" id="pledgeAmount" placeholder="50" min="1" required>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-warning fw-bold">Conferma partecipazione</button>
+                        </div>
+                        <p class="text-muted mt-2 small text-center">Niente carta di credito, serve solo per il budget.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale Lightbox per le foto -->
+    <div class="modal fade" id="lightboxModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-transparent border-0">
+                <div class="modal-body p-0 text-center position-relative">
+                    <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3 z-3" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <img src="" id="lightboxImage" class="img-fluid rounded shadow-lg" alt="Ingrandimento">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Libreria per i coriandoli -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <!-- Script principale dell'applicazione -->
+    <script src="script.js"></script>
+</body>
+</html>
