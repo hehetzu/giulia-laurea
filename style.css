@@ -1,22 +1,32 @@
+/* :root contiene le variabili CSS per una facile personalizzazione dei colori */
+:root {
+    --primary-pink: #d81b60; /* Rosa con contrasto migliorato per accessibilità */
+    --festive-pink: #ff4081;
+    --festive-pink-hover: #f50057;
+    --body-bg: #fff0f5;
+    --text-color: #333;
+    --border-color: #eee;
+    --confetti-yellow: #ffc107;
+    --confetti-orange: #ff5722;
+}
+
 body {
-    background-color: #fff0f5; /* Sfondo rosato festoso */
-    background-image: radial-gradient(#ffc107 1px, transparent 1px), radial-gradient(#ff5722 1px, transparent 1px);
+    background-color: var(--body-bg); /* Sfondo rosato festoso */
+    background-image: radial-gradient(var(--confetti-yellow) 1px, transparent 1px), radial-gradient(var(--confetti-orange) 1px, transparent 1px);
     background-size: 20px 20px;
     background-position: 0 0, 10px 10px;
     font-family: 'Fredoka', sans-serif; /* Font giocoso */
-    color: #333;
+    color: var(--text-color);
 }
 
 /* Navbar */
 .navbar {
     border-bottom: none;
 }
-
 h1, h2, h3, h4, h5 {
-    color: #e91e63; /* Rosa acceso */
+    color: var(--primary-pink); /* Rosa acceso, ora da variabile */
     font-weight: 600;
 }
-
 /* Layout */
 .layout-container {
     max-width: 1140px;
@@ -27,12 +37,10 @@ h1, h2, h3, h4, h5 {
 .bike-photo {
     width: 100%;
     height: 200px;
-    object-fit: cover;
-    background-image: url(foto/giula\ corona\ .jpeg); 
-    background-position: center;
-    background-size: contain; /* Mostra tutta la foto senza tagliarla */
-    background-repeat: no-repeat;
+    object-fit: contain;
+    background-color: #fff;
     border: 4px solid #fff;
+    /* L'uso di !important qui è necessario per sovrascrivere lo stile di Bootstrap, che a sua volta usa !important. */
     box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
     border-radius: 15px;
 }
@@ -46,36 +54,26 @@ h1, h2, h3, h4, h5 {
 
 /* Pulsanti stile GoFundMe */
 .btn-gfm-donate {
-    background-color: #ff4081; /* Rosa/Rosso festoso */
-    border-color: #ff4081;
+    background-color: var(--festive-pink); /* Rosa/Rosso festoso */
+    border-color: var(--festive-pink);
     color: white;
     border-radius: 50px;
     box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
-    transition: all 0.2s;
+    transition: background-color 0.2s, transform 0.2s; /* Transizione più specifica */
 }
 .btn-gfm-donate:hover {
-    background-color: #f50057;
+    background-color: var(--festive-pink-hover);
     transform: translateY(-1px);
 }
 
-.btn-gfm-share {
-    border: 2px solid #ccc;
-    color: #333;
-}
-.btn-gfm-share:hover {
-    background-color: #f8f9fa;
-    border-color: #bbb;
-}
-
-/* Lista Donatori */
-#donation-list li {
-    padding: 10px 0;
-    border-bottom: 1px solid #eee;
-}
+/*
+ * Regole rimosse perché non utilizzate in index.html:
+ * .btn-gfm-share, #donation-list li
+ */
 
 /* NUOVO: Stili Galleria Foto */
 .gallery-card {
-    border: 1px solid #eee;
+    border: 1px solid var(--border-color);
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 2px 4px rgba(0,0,0,0.05);
@@ -114,4 +112,10 @@ h1, h2, h3, h4, h5 {
 #progress-icon.wheelie {
     /* Applica una rotazione e una leggera traslazione per simulare l'impennata */
     transform: translate(-50%, -65%) rotate(-30deg);
+}
+
+/* Stile per l'immagine nel lightbox per adattarsi allo schermo */
+#lightboxImage {
+    max-height: 85vh; /* Limita l'altezza all'85% dell'altezza del viewport */
+    object-fit: contain; /* Assicura che l'immagine sia contenuta senza essere deformata */
 }

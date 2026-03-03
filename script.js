@@ -1,15 +1,18 @@
 document.addEventListener('DOMContentLoaded', () => {
     // --- CONFIGURAZIONE ---
-    // Inserire qui l'URL del Web App Apps Script (vedi README.md)
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbybNiMXM5aJPqRP6SlEIgcKJS2nY67nM2k1sTrVzaZHC9_x8cXpwcdBuorzywQhnC4/exec';
+    const POLLING_INTERVAL_MS = 5000; // Intervallo per aggiornare i dati dal server (in ms)
+    const CONFETTI_DURATION_MS = 3000; // Durata dell'effetto coriandoli (in ms)
+
+    // --- STATO APPLICAZIONE ---
     let AppGoalAmount = 2000; // Valore di default, verrà aggiornato dal server
     let goalReached = false; // Flag per sparare i coriandoli solo una volta
     let confettiColors = ['#ffc00e', '#28a745', '#ffffff', '#dc3545']; // Colori di default
+
     // --- ELEMENTI DEL DOM ---
     const currentAmountEl = document.getElementById('current-amount');
     const progressBarEl = document.getElementById('progress-bar');
     const missingAmountEl = document.getElementById('missing-amount');
-    const missingAmountMainEl = document.getElementById('missing-amount-main');
     const donorCountEl = document.getElementById('donor-count');
     const copyrightYearEl = document.getElementById('copyright-year');
     const form = document.getElementById('censusForm');
@@ -19,12 +22,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const progressIconEl = document.getElementById('progress-icon');
 
     /**
-     * Recupera i dati aggiornati dal server.
+     * Recupera i dati aggiornati dal server (Google Apps Script) e aggiorna la UI.
      */
     const fetchData = async () => {
         try {
             const res = await fetch(SCRIPT_URL);
-            if (!res.ok) return; // Silenzioso in caso di errore temporaneo
+            if (!res.ok) {
+                console.error('Errore nel recuperare i dati dal server:', res.status);
+                return;
+            }
             
             const responseData = await res.json();
             if (responseData.result === 'success') {
@@ -44,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     /**
-     * Inizializza l'applicazione.
+     * Inizializza l'applicazione: carica i dati iniziali e imposta il polling.
      */
     const initializeApp = async () => {
         if (SCRIPT_URL === 'PASTE_YOUR_APPS_SCRIPT_URL_HERE') {
@@ -55,12 +61,13 @@ document.addEventListener('DOMContentLoaded', () => {
         // Caricamento iniziale
         await fetchData();
 
-        // Polling: controlla aggiornamenti ogni 5 secondi
-        setInterval(fetchData, 5000);
+        // Polling: controlla aggiornamenti a intervalli regolari
+        setInterval(fetchData, POLLING_INTERVAL_MS);
     };
 
     /**
-     * Gestisce l'invio del form di registrazione.
+     * Gestisce l'invio del form di partecipazione.
+     * @param {Event} e - L'evento di submit del form.
      */
     const handleFormSubmit = async (e) => {
         e.preventDefault();
@@ -109,7 +116,11 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     /**
-     * Aggiorna la barra di progresso e i contatori.
+     * Aggiorna gli elementi della UI con i dati più recenti (importo, progress bar, contatori).
+     * @param {number} amount - L'importo totale raccolto.
+     * @param {number} count - Il numero totale di partecipanti.
+     * @param {number|null} serverMissingAmount - L'importo mancante calcolato dal server (può essere null).
+     * @param {number} goal - L'obiettivo della raccolta fondi.
      */
     const updateProgress = (amount, count, serverMissingAmount = null, goal = AppGoalAmount) => {
         currentAmountEl.innerText = amount.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -119,9 +130,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const missing = serverMissingAmount !== null ? serverMissingAmount : Math.max(0, goal - amount);
         if (missingAmountEl) {
             missingAmountEl.innerText = missing.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        }
-        if (missingAmountMainEl) {
-            missingAmountMainEl.innerText = missing.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         }
 
         const percentage = Math.min((amount / goal) * 100, 100);
@@ -150,8 +158,8 @@ document.addEventListener('DOMContentLoaded', () => {
      * Avvia l'animazione dei coriandoli.
      */
     const triggerConfetti = () => {
-        const duration = 3 * 1000;
-        const end = Date.now() + duration;
+        const duration = CONFETTI_DURATION_MS;
+        const animationEnd = Date.now() + duration;
 
         (function frame() {
             // Lancia i coriandoli da entrambi i lati
@@ -164,20 +172,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 colors: confettiColors
             });
 
-            if (Date.now() < end) {
+            if (Date.now() < animationEnd) {
                 requestAnimationFrame(frame);
             }
         }());
         console.log("Obiettivo raggiunto! Coriandoli!");
-    };
-
-    /**
-     * Esegue l'escape di stringhe HTML per prevenire XSS.
-     */
-    const escapeHtml = (unsafe) => {
-        return unsafe
-            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
     };
 
     /**
