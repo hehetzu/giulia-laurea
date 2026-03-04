@@ -66,6 +66,21 @@ h1, h2, h3, h4, h5 {
     transform: translateY(-1px);
 }
 
+/* Pulsante Satispay */
+.btn-satispay {
+    background-color: #FF4F5A; /* Rosso Satispay */
+    border-color: #FF4F5A;
+    color: white;
+    border-radius: 50px;
+    box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
+    transition: background-color 0.2s, transform 0.2s;
+}
+.btn-satispay:hover {
+    background-color: #e0404b;
+    transform: translateY(-1px);
+    color: white;
+}
+
 /*
  * Regole rimosse perché non utilizzate in index.html:
  * .btn-gfm-share, #donation-list li
